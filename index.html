@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-viva | Portal de Verificación de Noticias y Fact-Checking</title>
+    <link rel="icon" type="image/png" href="assets/icons/logo.png">
+    
+    <!-- Meta tags SEO básicos -->
+    <meta name="description"
+        content="Eco-viva es un portal ciudadano de fact-checking. Busca y verifica noticias de dudosa veracidad o reporta sospechas de bulos directamente desde nuestro canal de atención en Nueva Esparta.">
+    <meta name="theme-color" content="#0d3c6c">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://eco-viva.github.io/">
+    <meta property="og:title" content="Eco-viva | Portal de Verificación de Noticias y Fact-Checking">
+    <meta property="og:description" content="Portal ciudadano para combatir la infodemia. Consulta rumores locales y nacionales verificados por profesionales.">
+    <meta property="og:image" content="assets/icons/logo.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://eco-viva.github.io/">
+    <meta property="twitter:title" content="Eco-viva | Portal de Verificación de Noticias y Fact-Checking">
+    <meta property="twitter:description" content="Portal ciudadano para combatir la infodemia. Consulta rumores locales y nacionales verificados por profesionales.">
+    <meta property="twitter:image" content="assets/icons/logo.png">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- JSON-LD dinámico de ClaimReview para Fact-Checking -->
+    <script type="application/ld+json" id="claimreview-schema"></script>
+
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Estilos personalizados -->
+    <link href="./assets/style/index.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- BARRA DE NAVEGACIÓN (NAVBAR) -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top" id="main-navigation">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-king-blue" href="#" id="brand-logo">
+                <span class="fs-4">
+                    <img src="assets/icons/logo.webp" alt="Logo Eco-viva" class="logo-header" style="width: 50px;" width="50" height="50">
+                    Eco-viva
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link active fw-semibold" href="#noticias" id="nav-link-noticias">Noticias</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="#verificar" id="nav-link-verificar">Reportar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="#faq" id="nav-link-faq">Cómo Trabajamos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="assets/page/instrucciones.html"
+                            id="nav-link-instructions">Instrucciones</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="assets/page/nosotros.html"
+                            id="nav-link-about">Nosotros</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION CON BUSCADOR DINÁMICO -->
+    <header class="hero-section text-center" id="hero-banner">
+        <div class="container">
+            <span class="badge bg-warning text-dark mb-3 fw-bold py-2 px-3 rounded-pill text-uppercase"
+                id="hero-badge">Combatiendo los bulos</span>
+            <h1 class="display-4 fw-bold mb-3" id="hero-title">¿Es una noticia real o un engaño?</h1>
+            <p class="lead col-lg-7 mx-auto mb-4 text-white-50" id="hero-lead">
+                Verificamos los rumores y las noticias que circulan en internet para que siempre estés informado con la
+                verdad.
+            </p>
+
+            <!-- Caja de búsqueda funcional -->
+            <div class="search-wrapper mb-2">
+                <div class="search-input-group">
+                    <input type="text" id="search-input" class="search-input"
+                        placeholder="Buscar palabras clave, temas o veredicto (ej: Falso)..."
+                        aria-label="Buscar noticias">
+                    <button class="search-icon-btn" aria-label="Ejecutar búsqueda" id="btn-search-trigger">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
+                            class="bi bi-search search-icon-svg" viewBox="0 0 16 16">
+                            <path
+                                d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ESTADÍSTICAS DE IMPACTO -->
+    <section class="stats-section py-4" id="stats-banner">
+        <div class="container">
+            <div class="row g-3">
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-cases">33</div>
+                        <div class="stat-label">Casos Verificados</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-reports">150+</div>
+                        <div class="stat-label">Reportes Procesados</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-allies">12</div>
+                        <div class="stat-label">Periodistas Aliados</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-pilot">1</div>
+                        <div class="stat-label">Prototipo Piloto</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE NOTICIAS -->
+    <main class="py-5" id="noticias">
+        <div class="container">
+
+            <div class="text-center mb-4">
+                <h2 class="fw-bold text-king-blue mb-2" id="section-news-title">Casos Recientes</h2>
+                <p class="text-muted" id="results-count" role="status" aria-live="polite">Cargando noticias...</p>
+            </div>
+
+            <!-- Botones de Filtro Rápido por Veredicto -->
+            <div class="filter-btn-group" role="group" aria-label="Filtrar noticias por veredicto">
+                <button class="btn-filter active" data-filter="todos" id="filter-btn-all" aria-pressed="true">Todos</button>
+                <button class="btn-filter" data-filter="verdadero" id="filter-btn-true" aria-pressed="false">Verdaderos</button>
+                <button class="btn-filter" data-filter="falso" id="filter-btn-false" aria-pressed="false">Falsos</button>
+                <button class="btn-filter" data-filter="impreciso" id="filter-btn-unclear" aria-pressed="false">Imprecisos</button>
+            </div>
+
+            <!-- Contenedor del listado -->
+            <div class="row g-4 justify-content-center" id="news-container">
+                <!-- Generado dinámicamente por app.js -->
+            </div>
+
+            <!-- Botón Cargar Más -->
+            <div class="text-center mt-5" id="load-more-container">
+                <button class="btn btn-king-blue py-3 px-5 fw-bold" id="btn-load-more">Cargar más noticias</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- SECCIÓN DE REPORTE (CON FORMULARIO INTERACTIVO) -->
+    <section class="py-5 bg-white" id="verificar">
+        <div class="container">
+            <div class="report-section p-4 p-md-5 shadow-sm">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <span class="text-king-blue fw-bold text-uppercase d-block mb-2" id="channel-badge">Canal
+                            Ciudadano</span>
+                        <h3 class="fw-bold mb-3" id="channel-title">Notifica una fake new</h3>
+                        <p class="text-muted mb-0" id="channel-desc">
+                            ¿Te llegó un mensaje sospechoso o un enlace dudoso por redes sociales? Pega la información
+                            aquí abajo y envíanosla directamente. Nuestro equipo la verificará.
+                        </p>
+                    </div>
+                    <div class="col-lg-6">
+                        <!-- Campo para que el usuario ingrese la sospecha -->
+                        <div class="bg-white p-4 rounded-3 shadow-sm" id="report-form-card">
+                            <div class="mb-3">
+                                <label for="fake-news-input" class="form-label fw-semibold">Enlace o texto
+                                    sospechoso:</label>
+                                <textarea id="fake-news-input" rows="3" class="form-control"
+                                    placeholder="Ej. 'Dicen que mañana se suspende el transporte...' o pega un enlace aquí."></textarea>
+                            </div>
+                            <button id="btn-notify"
+                                class="btn btn-king-blue w-100 py-3 fw-bold d-flex align-items-center justify-content-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                    class="bi bi-whatsapp" viewBox="0 0 16 16">
+                                    <path
+                                        d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.949h.004c4.368 0 7.926-3.558 7.93-7.93a7.9 7.9 0 0 0-2.327-5.592zm-5.608 11.21h-.004a6.5 6.5 0 0 1-3.32-.904l-.238-.141-2.478.65.662-2.417-.155-.247a6.5 6.5 0 0 1-1.001-3.493c.004-3.593 2.925-6.514 6.517-6.514a6.47 6.47 0 0 1 4.59 1.916 6.47 6.47 0 0 1 1.916 4.594 6.51 6.51 0 0 1-6.517 6.513zm3.611-4.92c-.21-.104-1.24-.613-1.433-.683-.193-.07-.333-.104-.473.105-.14.21-.54.683-.662.823-.122.14-.245.155-.455.05-1.2-.593-1.996-1.041-2.783-2.394-.19-.327.19-.304.544-1.009.06-.122.03-.228-.015-.333-.045-.104-.433-1.041-.595-1.432-.157-.38-.33-.327-.456-.327H6.9c-.193 0-.51.07-.777.368-.268.298-1.02 1.001-1.02 2.441s1.041 2.871 1.185 3.064c.145.195 2.051 3.14 4.969 4.39.693.298 1.235.476 1.657.61.696.22 1.329.19 1.83.114.56-.084 1.24-.508 1.413-1.002.175-.494.175-.917.122-1.002-.053-.084-.194-.14-.404-.244z" />
+                                </svg>
+                                Notifica en WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE PREGUNTAS FRECUENTES (METODOLOGÍA) -->
+    <section class="py-5" id="faq">
+        <div class="container">
+            <h3 class="text-center fw-bold mb-5 text-king-blue" id="faq-section-title">¿Cómo realizamos la verificación?
+            </h3>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion shadow-sm" id="faqAccordion">
+                        <div class="accordion-item" id="faq-item-1">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1" id="faq-btn-1">
+                                    ¿De dónde provienen las noticias que analizamos?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Analizamos reportes enviados directamente por la comunidad mediante nuestro canal de
+                                    WhatsApp, así como tendencias virales en redes sociales que puedan prestarse a la
+                                    desinformación.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item" id="faq-item-2">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false"
+                                    aria-controls="faq2" id="faq-btn-2">
+                                    ¿Cuál es el proceso para definir si algo es "Falso"?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Cruzamos datos con comunicados oficiales, agencias internacionales, expertos
+                                    técnicos y bases de datos consolidadas antes de emitir un veredicto.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-custom mt-auto" id="main-footer">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Columna 1: Identidad -->
+                <div class="col-md-5">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <img src="assets/icons/logo.webp" alt="Logo Eco-viva" class="logo-footer" style="width: 50px;" width="50" height="50" loading="lazy">
+                        <span class="footer-brand-title text-white">Eco-viva</span>
+                    </div>
+                    <p class="footer-subtitle">
+                        Portal ciudadano de fact-checking y verificación de información del Colegio Agua Viva.
+                        Comprometidos con la mitigación de la infodemia y la difusión de la verdad periodística.
+                    </p>
+                </div>
+
+                <!-- Columna 2: Navegación -->
+                <div class="col-md-3 offset-md-1">
+                    <h5 class="footer-heading">Navegación</h5>
+                    <ul class="footer-links">
+                        <li><a href="#noticias" class="footer-link">Noticias Recientes</a></li>
+                        <li><a href="#verificar" class="footer-link">Canal de Reporte</a></li>
+                        <li><a href="#faq" class="footer-link">Cómo Trabajamos</a></li>
+                        <li><a href="assets/page/instrucciones.html" class="footer-link">Instrucciones</a></li>
+                        <li><a href="assets/page/nosotros.html" class="footer-link">Nosotros</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Alianzas -->
+                <div class="col-md-3">
+                    <h5 class="footer-heading">Alianzas y Respaldo</h5>
+                    <ul class="footer-links">
+                        <li><a href="https://www.cazadoresdefakenews.info/" target="_blank"
+                                class="footer-link">Cazadores de Fake News</a></li>
+                        <li><a href="https://www.instagram.com/cnpnuevaesparta/" target="_blank"
+                                class="footer-link">Colegio de Periodistas
+                                (N.E.)</a></li>
+                        <li><a href="https://www.instagram.com/impactalab.latam/" target="_blank"
+                                class="footer-link">Impacta Lab</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright inferior -->
+            <div class="footer-bottom text-center">
+                <div class="row align-items-center justify-content-between g-2">
+                    <div class="col-md-auto text-md-start">
+                        <p class="mb-0">&copy; 2026 Eco-viva. Todos los derechos reservados.</p>
+                    </div>
+                    <div class="col-md-auto text-md-end">
+                        <p class="mb-0">Proyecto Escolar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DETALLE DE NOTICIA (POPUP INTERACTIVO) -->
+    <div class="modal fade" id="news-detail-modal" tabindex="-1" aria-labelledby="modal-news-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header d-flex justify-content-between align-items-center">
+                    <h5 class="modal-title fw-bold text-king-blue" id="modal-news-title">Título de la Noticia</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <span class="badge" id="modal-news-verdict">Veredicto</span>
+                        <small class="text-muted" id="modal-news-date">Fecha de publicación</small>
+                    </div>
+
+                    <h6 class="fw-bold mb-2 text-dark">Resumen del Rumor:</h6>
+                    <p class="text-muted mb-4" id="modal-news-summary">Resumen...</p>
+
+                    <h6 class="fw-bold mb-2 text-dark">Análisis de Verificación:</h6>
+                    <div class="text-muted mb-4" id="modal-news-analysis">Análisis...</div>
+
+                    <h6 class="fw-bold mb-2 text-dark">Fuentes y Pruebas Consultadas:</h6>
+                    <ul class="text-muted ps-3 mb-0" id="modal-news-sources">
+                        <!-- Insertado dinámicamente por app.js -->
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary px-4 fw-bold" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Base de datos de noticias -->
+    <script src="assets/js/noticias.js"></script>
+
+    <!-- Lógica de la aplicación -->
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>

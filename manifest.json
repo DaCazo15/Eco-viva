@@ -1,0 +1,24 @@
+{
+  "name": "Eco-viva: Portal de Fact-Checking",
+  "short_name": "Eco-viva",
+  "description": "Portal ciudadano de fact-checking y verificación de información en Nueva Esparta para combatir la infodemia.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#05162e",
+  "theme_color": "#0d3c6c",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./assets/icons/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
+}
