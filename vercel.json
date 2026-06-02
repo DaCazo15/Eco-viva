@@ -1,8 +1,25 @@
 {
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/assets/page/instrucciones.html",
+      "destination": "/instrucciones",
+      "permanent": true
+    },
+    {
+      "source": "/assets/page/nosotros.html",
+      "destination": "/nosotros",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/instrucciones",
+      "destination": "/assets/page/instrucciones.html"
+    },
+    {
+      "source": "/nosotros",
+      "destination": "/assets/page/nosotros.html"
     }
   ]
 }
