@@ -1,4 +1,4 @@
-const CACHE_NAME = 'eco-viva-cache-v1';
+const CACHE_NAME = 'eco-viva-cache-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const ASSETS_TO_CACHE = [
   './assets/js/noticias.js',
   './assets/icons/logo.png',
   './assets/icons/logo.webp',
+  './assets/icons/logo-display.webp',
   './assets/icons/Boost-Lab.webp',
   './assets/icons/impactalab.webp',
   'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css',
